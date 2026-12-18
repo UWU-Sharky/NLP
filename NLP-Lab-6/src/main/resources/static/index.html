@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qwen · Локальный чат</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/chat.js" defer></script>
+<aside>
+<strong><span>✳</span> Qwen</strong>
+<button id="create">＋ Новый чат</button>
+<small>История</small>
+<nav></nav>
+</aside>
+<main>
+<header><button id="menu" aria-label="История">☰</button><b id="title">Новый чат</b>
+<button id="edit">Переименовать</button><button id="remove">Удалить</button></header>
+<section aria-live="polite"></section>
+<footer>
+<div id="status" role="status"></div>
+<form>
+<textarea rows="1" aria-label="Сообщение" placeholder="Напишите сообщение или вставьте ссылку"></textarea>
+<button id="send" aria-label="Отправить">↑</button>
+</form>
+<summary>Qwen2.5 · 3B &nbsp; / &nbsp; Локальный сервер vLLM</summary>
+</footer>
+</main>
+</html>

@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: nlp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nlp_db
+      POSTGRES_USER: nlp_user
+      POSTGRES_PASSWORD: nlp_password
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  vllm:
+    image: vllm/vllm-openai:latest
+    container_name: nlp-vllm
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      HF_HUB_DISABLE_XET: "1"
+      HF_HUB_DOWNLOAD_TIMEOUT: "120"
+      HF_HUB_ETAG_TIMEOUT: "60"
+    volumes:
+      - huggingface_cache:/root/.cache/huggingface
+    shm_size: "4gb"
+    gpus: all
+    command:
+      - Qwen/Qwen2.5-3B-Instruct-AWQ
+      - --served-model-name
+      - qwen
+      - --dtype
+      - half
+      - --quantization
+      - awq
+      - --gpu-memory-utilization
+      - "0.50"
+      - --max-model-len
+      - "4096"
+      - --max-num-seqs
+      - "1"
+      - --enforce-eager
+      - --enable-auto-tool-choice
+      - --tool-call-parser
+      - hermes
+
+volumes:
+  postgres_data:
+  huggingface_cache:
